@@ -1,0 +1,95 @@
+// js/app.js (Adicionar ao início ou em uma seção de utilidade)
+
+/**
+ * Valida o formulário de registro.
+ * @returns {boolean} - true se o formulário for válido, false caso contrário.
+ */
+function validateRegistrationForm(formData) {
+    let isValid = true;
+    const errors = [];
+
+    // Verificação de campos obrigatórios
+    for (const key in formData) {
+        if (!formData[key].trim()) {
+            errors.push(`O campo ${key} é obrigatório.`);
+            isValid = false;
+        }
+    }
+    
+    // Validação de formato (Email)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (formData.email && !emailRegex.test(formData.email)) {
+        errors.push("O formato do E-mail é inválido.");
+        isValid = false;
+    }
+
+    // Validação de formato (Telefone: (XX) XXXXX-XXXX)
+    const phoneRegex = /^\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}$/;
+    if (formData.phone && !phoneRegex.test(formData.phone)) {
+        errors.push("O Telefone deve estar no formato (XX) XXXXX-XXXX.");
+        isValid = false;
+    }
+    
+    // Validação de formato (CPF: 000.000.000-00)
+    const cpfRegex = /^[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}$/;
+    if (formData.cpf && !cpfRegex.test(formData.cpf)) {
+        errors.push("O CPF deve estar no formato 000.000.000-00.");
+        isValid = false;
+    }
+    
+    // Validação de formato (Placa: ABC-1234)
+    const plateRegex = /^[A-Z]{3}-[0-9]{4}$/;
+    if (formData.plate && !plateRegex.test(formData.plate)) {
+        errors.push("A Placa deve estar no formato ABC-1234.");
+        isValid = false;
+    }
+
+    // Validação de senha
+    if (formData.password && formData.password.length < 6) {
+        errors.push("A senha deve ter no mínimo 6 caracteres.");
+        isValid = false;
+    }
+
+    if (!isValid) {
+        alert("Erro no cadastro:\n" + errors.join('\n'));
+    }
+
+    return isValid;
+}
+
+
+/**
+ * Simula o processo de Cadastro Detalhado do Condutor.
+ */
+function attemptRegister(e) {
+    e.preventDefault(); // Impede o envio padrão do formulário
+
+    const name = document.getElementById('reg-name').value;
+    const email = document.getElementById('reg-email').value;
+    const phone = document.getElementById('reg-phone').value;
+    const password = document.getElementById('reg-password').value;
+    const cpf = document.getElementById('reg-cpf').value;
+    const cnh = document.getElementById('reg-cnh').value;
+    const plate = document.getElementById('reg-plate').value;
+    const model = document.getElementById('reg-model').value;
+
+    const formData = { name, email, phone, password, cpf, cnh, plate, model };
+
+    if (!validateRegistrationForm(formData)) {
+        // Se a validação falhar, o processo para e o alerta é exibido pela função de validação.
+        return;
+    }
+
+    // Se a validação do Frontend passar, simule o envio para o Backend
+    console.log('Dados do Condutor prontos para envio (Backend - api.js):', formData);
+
+    // TODO: Chamar a função API para registrar
+    // const registerSuccess = await fazerRegistro(formData); 
+    
+    // Simulação de sucesso
+    alert(`Cadastro de ${name} enviado com sucesso! Aguarde a verificação de seus documentos (CPF/CNH/Placa) e a liberação de acesso.`);
+    
+    // Limpar o formulário e voltar para a tela de Login
+    document.getElementById('register-form').reset();
+    showPage('login');
+}

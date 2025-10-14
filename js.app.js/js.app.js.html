@@ -1,0 +1,12 @@
+// ... dentro da função initializeApp()
+
+// Login/Registro
+document.getElementById('show-register').addEventListener('click', e => { e.preventDefault(); showPage('register'); });
+document.getElementById('show-login').addEventListener('click', e => { e.preventDefault(); showPage('login'); });
+document.getElementById('login-btn').addEventListener('click', attemptLogin);
+
+// 🚨 SUBSTITUIR a linha de 'register-btn' pelo listener do 'register-form' (se você usou o form)
+// document.getElementById('register-btn').addEventListener('click', attemptRegister); 
+document.getElementById('register-form').addEventListener('submit', attemptRegister);
+
+// ...
